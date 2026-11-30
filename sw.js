@@ -1,4 +1,4 @@
-const CACHE_NAME = "prime131-wines-v167";
+const CACHE_NAME = "prime131-wines-v168";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,12 @@ const ASSETS = [
   "./js/training-2026-11-w3.js",
   "./js/training-2026-11-w4.js",
   "./js/training-2026-11.js",
+  "./js/training-2026-12-w1.js",
+  "./js/training-2026-12-w2.js",
+  "./js/training-2026-12-w3.js",
+  "./js/training-2026-12-w4.js",
+  "./js/training-2026-12-w5.js",
+  "./js/training-2026-12.js",
   "./js/service-enhancement.js",
   "./js/banquet-service.js",
   "./js/config.js",

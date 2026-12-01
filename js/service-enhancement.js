@@ -119,5 +119,40 @@ const SERVICE_ENHANCEMENT = [
         }
       }
     ]
+  },
+  {
+    id: "2026-12",
+    title: "December 2026",
+    // Week dates match the December Training Calendar (five weeks).
+    weeks: [
+      {
+        n: 1,
+        unlocksOn: "2026-11-29",
+        lesson: {
+          title: "Responsible Service",
+          audio: {
+            src: "audio/2026-12-w1-responsible-drink-service.m4a",
+            seconds: 336
+          },
+          slides: {
+            dir: "images/service-enhancement/2026-12-w1/",
+            alt: [
+              "Title slide: Responsible Service, The December Playbook. Protecting the guest, the permit, and your livelihood. FOH training module, Vol. 12, required reading.",
+              "The environmental threat and the action and consequence. December threats: office parties with open tabs and fast drinking, pre-gaming and arriving already intoxicated, rounds and shots, college break with under-21s and fake IDs, and slammed sections. Busy is not an excuse; the law judges each drink at the exact moment it is served. Consequences: sale to a minor (section 106.03) is a Class A misdemeanor, up to a $4,000 fine and one year in jail. Furnishing to a minor (106.06) is a Class A misdemeanor even if a parent passes the drink. Sale to an intoxicated person (101.63) is a misdemeanor plus restaurant permit risk. The Dram Shop Act (2.02) means civil liability for injuries and damages. Safe harbor status protects the restaurant's permit from TABC action, but it does not protect you; you can still be arrested.",
+              "Card everyone who looks under 30. They looked 30 is not a legal defense. Four steps. One, Feel: take it out of the wallet and check for raised edges, peeling or wrong thickness. Two, Look: match photo, height and eyes to the guest and verify security features. Three, Ask: ask a casual, verifiable question such as zip code, middle name or star sign. Four, Give back or get help: return it and thank them, or keep it and get a manager without accusing. Watch out for vertical Texas IDs, which mean issued under 21, so scrutinize the date of birth; out-of-state college IDs, especially if the guest seems nervous; the table order, where one adult orders for a mixed-age group; and left it in the car, where the answer is no ID, no alcohol, and offer a mocktail instead.",
+              "Green, Yellow, Red. Green is normal service: relaxed, talkative, normal speech and movement. Serve normally, keep counting drinks, and offer water with every round. Yellow is the warning zone: louder, overly friendly, swearing, ordering doubles or shots, slower reactions; risk multipliers are an empty stomach, small size and fast pace. Slow the pace, notify the manager or bartender using Toast notes or quiet codes, suggest food and water, and do not take the next round blindly. Red is the danger zone: slurred speech, stumbling, spilling, glassy eyes, sloppy or aggressive behavior, losing track of conversation. No more alcohol, and alert the manager immediately to start the cut-off protocol.",
+              "Slowing them down hospitably: pacing is hospitality, not policing. Six moves. Lead with food: suggest bread or appetizers to slow absorption. Water every round: drop fresh water unprompted and refill often. Delay the visit: clear plates or check food before asking about drinks. Lower-ABV options: suggest wine, beer or mocktails over liquor. Skip the upsell: no doubles, large bottles or shot rounds. Bring the host in: quietly alert the person paying to help pace the group. Sample lines: While you think about that next drink, can I bring something out for the table to share? And: Let me grab you some water first. I'll check back on that cocktail in a few minutes.",
+              "The cut-off protocol. The manager makes the final call, any team member stops service immediately, and you never pour one more. One, Hard stop: don't ring or serve, and alert the bar. Two, Manager huddle: detail the table, the guest and the exact observed behaviors. Three, The conversation: the manager speaks privately and calmly, with no blaming, and brings a witness. Four, Save face: offer water, coffee or food on the house. Five, Safe transit: call an Uber, Lyft or taxi; if they insist on driving, call the police; safety over feelings. Six, Document: log the time, descriptions, behaviors, transit method and witnesses.",
+              "High-risk scenarios and the required response playbook. The office party: the host orders shots for yellow guests; bring the host in quietly, hold shots for yellows and offer food. Home for break, a 19-year-old: parents try to toast their son; refuse kindly, offer a mocktail and monitor for table-passing under section 106.06. Forgot ID: it's in the car, come on, it's Christmas; be friendly but firm, no ID, no alcohol, no exceptions. The pre-gamer: arrives loud and glassy-eyed and orders a double; recognize arrival at yellow or red, bring water, hold the order and get a manager. The entitled regular: pushes back on the cut-off or flexes spend; stay calm, use we language, offer coffee and ignore relationship pressure.",
+              "The December checklist. Verify my TABC certification is current; it expires every two years. ID anyone who looks under 30 using the four-step FLAG check. Continually rate tables green, yellow or red and communicate status to the team via Toast notes or quiet codes. Prioritize safety over guest feelings. Every guest leaves happy. Every guest gets home safe."
+            ]
+          }
+        }
+      },
+      { n: 2, unlocksOn: "2026-12-06", lesson: null },
+      { n: 3, unlocksOn: "2026-12-13", lesson: null },
+      { n: 4, unlocksOn: "2026-12-20", lesson: null },
+      { n: 5, unlocksOn: "2026-12-27", lesson: null }
+    ]
   }
 ];

@@ -100,11 +100,11 @@ const TC_2026_12_W1 = (function () {
         title: "Selling the Gold Fashioned",
         sections: [
           sec("The Build",
-            "1.5 oz Jameson Irish Whiskey<br>0.5 oz WhistlePig PiggyBack 6yr Rye<br>0.25 oz Cabernet simple syrup (house prep)<br>2 dashes Angostura bitters<br><br>Stirred and strained over a large cube. Garnished with an orange peel, a Luxardo cherry and 24k gold flakes.<br><br>The Cabernet syrup is red wine blended with sugar until smooth. The smooth Irish whiskey gets its backbone from a splash of spicy rye."),
+            "1.5 oz Jameson Irish Whiskey<br>0.5 oz WhistlePig PiggyBack 6yr Rye<br>0.25 oz Cabernet simple syrup (house prep)<br>2 dashes Angostura bitters<br><br>Stirred and strained over a large cube. Garnished with an orange peel and a Luxardo cherry.<br><br>The Cabernet syrup is red wine blended with sugar until smooth. The smooth Irish whiskey gets its backbone from a splash of spicy rye."),
           sec("Words That Sell",
-            "Use the five senses, one word each:<br><br><b>Look:</b> amber, gilded, sparkling gold flakes<br><b>Aroma:</b> orange oil, oak, dark cherry<br><b>Texture:</b> smooth, round, silky<br><b>Taste:</b> whiskey, red wine sweetness, oak spice<br><b>Finish:</b> warm, lingering spice and bitters"),
+            "Use the five senses, one word each:<br><br><b>Look:</b> amber, glossy, deep red cherry, bright orange peel<br><b>Aroma:</b> orange oil, oak, dark cherry<br><b>Texture:</b> smooth, round, silky<br><b>Taste:</b> whiskey, red wine sweetness, oak spice<br><b>Finish:</b> warm, lingering spice and bitters"),
           sec("Flat vs. Painted",
-            "<b>Flat:</b> “It's an Old Fashioned with gold on it.”<br><br><b>Painted:</b> “It's an Old Fashioned made richer: smooth Irish whiskey and a little spicy rye, sweetened with a house red wine syrup instead of sugar, with orange oil and real gold flakes on top. Smooth, warm, a little spiced.”",
+            "<b>Flat:</b> “It's just an Old Fashioned.”<br><br><b>Painted:</b> “It's an Old Fashioned made richer: smooth Irish whiskey and a little spicy rye, sweetened with a house red wine syrup instead of sugar, finished with orange peel and a Luxardo cherry. Smooth, warm, a little spiced.”",
             "An Old Fashioned drinker who wants something a touch sweeter and more layered.", "Best for"),
           sec("The Old Fashioned Story",
             "In 1806 a New York paper, <i>The Balance and Columbian Repository</i>, described a “cock-tail” as spirit, sugar, water and bitters. That is the recipe we now call an Old Fashioned. Later, bartenders began adding liqueurs and fruit to cocktails, and drinkers who wanted the original style started asking for the “old-fashioned” one. The name stuck.")
@@ -116,10 +116,10 @@ const TC_2026_12_W1 = (function () {
         ["Jameson and WhistlePig PiggyBack Rye", "Maker's Mark and Bulleit", "Woodford and Jameson", "Crown Royal and Rye"], 0),
       q("What replaces the plain sugar syrup?",
         ["Honey syrup", "Cabernet simple syrup", "Agave", "Maple syrup"], 1),
-      q("What garnish goes on top?",
-        ["Edible gold flakes", "Mint", "A cinnamon stick", "Pineapple"], 0),
+      q("What is the garnish?",
+        ["Orange peel and Luxardo cherry", "Mint", "A cinnamon stick", "Pineapple"], 0),
       q("Which answer paints the drink instead of calling it “good”?",
-        ["“It's our most popular.”", "“It's whiskey and gold.”", "“Smooth Irish whiskey with a little spicy rye, a red wine syrup, orange oil and real gold. Warm and round.”", "“It's strong.”"], 2)
+        ["“It's our most popular.”", "“It's whiskey and syrup.”", "“Smooth Irish whiskey with a little spicy rye, a red wine syrup, orange oil and a Luxardo cherry. Warm and round.”", "“It's strong.”"], 2)
     ]
   };
 

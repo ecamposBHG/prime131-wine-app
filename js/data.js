@@ -715,7 +715,7 @@ const COCKTAILS = [
     id: "c10", name: "Gold Fashioned", glassware: "Single Rocks Glass", method: "Stir & Strain", category: "house",
     flavorTags: ["Whiskey", "Cabernet", "Oak Spice", "Bitters"],
     ingredients: ["1.5 oz Jameson Irish Whiskey", "0.5 oz WhistlePig PiggyBack 6yr Rye", "0.25 oz Cabernet Simple Syrup (house prep)", "2 Dashes Angostura Bitters"],
-    garnish: "Manicured Orange Peel, Luxardo Cherry, 24k Large Gold Flakes",
+    garnish: "Manicured Orange Peel, Luxardo Cherry",
     directions: "Combine all ingredients into a mixing glass with ice. Stir and strain into single rocks glass over large format ice. Garnish and serve.",
     prep: "Cabernet Simple Syrup: blend 1 bottle (25 oz) house Cabernet with 40 oz white sugar on medium for 5 minutes until fully dissolved and smooth. Label, date, store chilled. Yields ~66 oz.", funFact: "Pairing Irish whiskey with rye is unusual — Jameson's smoothness balances the spice WhistlePig's rye brings to the blend.", bestFor: "An Old Fashioned drinker who wants something a touch sweeter and more layered."
   },

@@ -213,7 +213,7 @@ const TC_2027_04_W1 = (function () {
         title: "The Story",
         sections: [
           sec("The Exception",
-            "Ebi (EH-bee) is cooked shrimp, and it's the one item in the sushi section that isn't served raw. It's a great starting point for guests who are nervous about raw fish.<br><br>The shrimp is butterflied and cooked briefly in a light brine, which turns the outside bright red and keeps the meat juicy. Then it's chilled and pressed over seasoned rice.",
+            "Ebi (EH-bee) is cooked shrimp, and it's one of the few cooked items in the sushi section. It's a great starting point for guests who are nervous about raw fish.<br><br>The shrimp is butterflied and cooked briefly in a light brine, which turns the outside bright red and keeps the meat juicy. Then it's chilled and pressed over seasoned rice.",
             "“Ebi is cooked shrimp, so it's a good first piece of sushi if you're not ready for raw fish. It's sweet, with a snappy bite.”", "Say it")
         ]
       },
@@ -229,8 +229,8 @@ const TC_2027_04_W1 = (function () {
     test: [
       q("What is ebi?",
         ["Cooked shrimp", "Raw shrimp", "Squid", "Crab"], 0),
-      q("Why is ebi unique in the sushi section?",
-        ["It isn't served raw", "It's the most expensive", "It's the only roll", "It's vegetarian"], 0),
+      q("Why is ebi a good first piece for a guest nervous about raw fish?",
+        ["It's cooked", "It's the cheapest", "It's the only roll", "It's vegetarian"], 0),
       q("How is it cooked?",
         ["Butterflied and briefly cooked in a light brine", "Deep fried", "Grilled", "Braised"], 0),
       q("What color does the outside turn?",

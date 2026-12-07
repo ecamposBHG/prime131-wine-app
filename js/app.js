@@ -520,12 +520,12 @@ function todayISO() {
   const pad = (n) => (n < 10 ? "0" : "") + n;
   return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 }
-// Owner preview: every calendar week is open when the signed-in account is Elias Campos.
+// Owner preview: every calendar week is open when the signed-in account is Elias.
 // Staff names are unique per restaurant, so nobody else can register under this name.
 function previewAll() {
   try {
     const a = getStoredAuth();
-    return !!(a && String(a.name || "").trim().toLowerCase() === "elias campos");
+    return !!(a && String(a.name || "").trim().toLowerCase() === "elias");
   } catch (e) { return false; }
 }
 function isModuleUnlocked(mod) {

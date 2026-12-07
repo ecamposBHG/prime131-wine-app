@@ -149,7 +149,28 @@ const SERVICE_ENHANCEMENT = [
           }
         }
       },
-      { n: 2, unlocksOn: "2026-12-06", lesson: null },
+      {
+        n: 2,
+        unlocksOn: "2026-12-06",
+        lesson: {
+          title: "Ownership of the Room",
+          audio: {
+            src: "audio/2026-12-w2-ownership-of-the-room.m4a",
+            seconds: 248
+          },
+          slides: {
+            dir: "images/service-enhancement/2026-12-w2/",
+            alt: [
+              "Title slide: Own the Room. A masterclass in seamless hospitality. Three black circles under a flowing gold line.",
+              "The org chart versus the experience. On the org chart, tables are divided into dashed sections that dictate internal workflow; they are invisible boundaries, meaningless to the diner. In the experience, there are no sections. Guests do not see sections. They have never seen a section. Guests notice exactly one thing: whether their glass is empty, or whether someone is paying attention to them.",
+              "That's not my job. If you have heard this on a floor, you have heard the problem out loud. The moment someone says this, the guest is already waiting. An empty glass at a table that is not yours is still an empty glass. A guest does not care whose section it is in. They care that nobody came.",
+              "The Three Moves. Fill it: passing a table that is not yours with an empty glass? Fill it. Do not hunt for their server or walk past hoping someone else notices. Clear it: finished plates sitting idle while a server takes an order across the room? Clear them, and prep for the next course without making the guest wait. Step in: a guest catches your eye while their server is busy? Acknowledge, act on it, and hand it off cleanly. Never leave a guest standing in the gap between two sections.",
+              "The Paradox of Ownership. See it: the need, anywhere in the room. Own it: yours the second you notice it. Do it: right then, no scorekeeping. The credit question: if I help another table, whose tip is it? The standard: helping another table is the job, not a favor. Owning the room is not extra work; it is the exact mechanism that makes the work lighter. When nobody keeps score, nobody drowns alone.",
+              "The whole dining room to everyone on the floor. Guests do not see sections. They see whether someone showed up. A room where anyone helps feels warmer than a room where everyone guards their own tables. Warm rooms bring people back."
+            ]
+          }
+        }
+      },
       { n: 3, unlocksOn: "2026-12-13", lesson: null },
       { n: 4, unlocksOn: "2026-12-20", lesson: null },
       { n: 5, unlocksOn: "2026-12-27", lesson: null }

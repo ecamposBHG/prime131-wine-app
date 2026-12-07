@@ -148,7 +148,7 @@ const TC_2027_01_W4 = (function () {
           sec("Ruffino Prosecco",
             "100% Glera from Veneto, Italy. Light and crisp: green apple, pear, citrus, white flower. It's an easy way to start the meal, and it's built for the raw bar."),
           sec("Emmolo Sauvignon Blanc",
-            "From the Wagner family that makes Caymus, winemaker Jenny Wagner. Emmolo is the maiden name of Charlie Wagner Sr.'s wife. 100% Sauvignon Blanc: citrus zest, white peach, fresh herb, wet stone. Bright acidity, nothing heavy.")
+            "From the Wagner family that makes Caymus, winemaker Jenny Wagner. Emmolo is her mother's family name: Sicilian immigrants who ran a grapevine nursery in St. Helena. 100% Sauvignon Blanc: citrus zest, white peach, fresh herb, wet stone. Bright acidity, nothing heavy.")
         ]
       },
       {

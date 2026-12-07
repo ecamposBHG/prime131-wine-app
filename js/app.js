@@ -521,11 +521,11 @@ function todayISO() {
   return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 }
 // Owner preview: every calendar week is open when the signed-in account is Elias.
-// Staff names are unique per restaurant, so nobody else can register under this name.
+// Matches any account whose name starts with "Elias" (the owner is the only one).
 function previewAll() {
   try {
     const a = getStoredAuth();
-    return !!(a && String(a.name || "").trim().toLowerCase() === "elias");
+    return !!(a && /^elias(\s|$)/i.test(String(a.name || "").trim()));
   } catch (e) { return false; }
 }
 function isModuleUnlocked(mod) {

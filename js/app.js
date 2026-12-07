@@ -520,9 +520,17 @@ function todayISO() {
   const pad = (n) => (n < 10 ? "0" : "") + n;
   return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 }
+// Owner preview: every calendar week is open when the signed-in account is Elias Campos.
+// Staff names are unique per restaurant, so nobody else can register under this name.
+function previewAll() {
+  try {
+    const a = getStoredAuth();
+    return !!(a && String(a.name || "").trim().toLowerCase() === "elias campos");
+  } catch (e) { return false; }
+}
 function isModuleUnlocked(mod) {
   // Training Calendar lessons open on their week's date and stay open.
-  if (mod.unlocksOn && todayISO() < mod.unlocksOn) return false;
+  if (mod.unlocksOn && !previewAll() && todayISO() < mod.unlocksOn) return false;
   if (!mod.unlockAfter) return true;
   const p = getLearningProgress();
   return !!(p[mod.unlockAfter] && p[mod.unlockAfter].completed);
@@ -3481,7 +3489,7 @@ function renderLearningComplete(moduleId) {
    stays open; nothing about it depends on earlier weeks. */
 
 function trainingFindMonth(id) { return TRAINING_CALENDAR.find(m => m.id === id); }
-function trainingWeekOpen(week) { return todayISO() >= week.unlocksOn; }
+function trainingWeekOpen(week) { return previewAll() || todayISO() >= week.unlocksOn; }
 function trainingWeekLessons(week) {
   return Object.keys(week.items).map(c => week.items[c].moduleId).filter(Boolean).map(findLearningModule).filter(Boolean);
 }
@@ -3517,7 +3525,8 @@ function trainingCalendarHubRowHTML() {
 function renderTrainingCalendar() {
   header("Training Calendar");
   const wrap = document.createElement("div");
-  let html = `<p class="slide-text">Learn each week's topics before pre-shift. Every lesson ends with a test, and you need 100% to pass. A week opens on its start date and stays open.</p>`;
+  let html = previewAll() ? `<p class="slide-text"><b>Owner preview:</b> every week is open on your account.</p>` : "";
+  html += `<p class="slide-text">Learn each week's topics before pre-shift. Every lesson ends with a test, and you need 100% to pass. A week opens on its start date and stays open.</p>`;
 
   TRAINING_CALENDAR.slice().sort((a, b) => (a.id < b.id ? 1 : -1)).forEach(month => {
     html += `<p class="section-label">${month.title}</p>`;
@@ -3615,7 +3624,7 @@ function renderTrainingWeek(monthId, weekN) {
    No tests and no progress tracking. */
 
 function seFindMonth(id) { return SERVICE_ENHANCEMENT.find(m => m.id === id); }
-function seWeekOpen(week) { return todayISO() >= week.unlocksOn; }
+function seWeekOpen(week) { return previewAll() || todayISO() >= week.unlocksOn; }
 function seClock(sec) {
   sec = Math.max(0, Math.floor(sec) || 0);
   return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");

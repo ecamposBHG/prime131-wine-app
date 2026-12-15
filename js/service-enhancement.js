@@ -193,7 +193,28 @@ const SERVICE_ENHANCEMENT = [
           }
         }
       },
-      { n: 4, unlocksOn: "2026-12-20", lesson: null },
+      {
+        n: 4,
+        unlocksOn: "2026-12-20",
+        lesson: {
+          title: "The Power of Curiosity",
+          audio: {
+            src: "audio/2026-12-w4-power-of-curiosity.m4a",
+            seconds: 249
+          },
+          slides: {
+            dir: "images/service-enhancement/2026-12-w4/",
+            alt: [
+              "Title slide: The Power of Curiosity in Recommendations. A single thin orange circle beneath the title.",
+              "True hospitality is rooted in human connection. A Venn diagram of Hospitality and Curiosity overlapping in Human Connection. One of the main drivers of hospitality is human connection. The first aspect of human connection is curiosity.",
+              "A recommendation without a question is just a guess about a stranger. The default move: the guest asks for a recommendation and the server says the chicken is a guest favorite, which shatters on the unseen guest. If you skip the questions, you will inevitably recommend the chicken to a guest who does not eat meat. In that moment, the server is embarrassed, and the guest realizes nobody was paying attention to them.",
+              "Two approaches to service yield completely different experiences. The Sales Pitch starts with the bestseller, is based on guessing, treats the guest as a stranger, and the guest feels unseen. True Hospitality starts with a question, is based on curiosity, treats the guest as an individual, and the guest feels known.",
+              "Ask one curious question before every recommendation. Learn what they enjoy before you tell them what to order. Four sample questions: What kind of food do you usually enjoy? What flavors do you like? Do you eat meat? Are you vegetarian? Outcome: these questions turn a generic suggestion into something chosen specifically for the person in front of you.",
+              "Curiosity is remembering there is a human being on the other side of every exchange. Curiosity makes a guest feel known. Ask before you recommend."
+            ]
+          }
+        }
+      },
       { n: 5, unlocksOn: "2026-12-27", lesson: null }
     ]
   }

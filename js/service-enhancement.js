@@ -171,7 +171,28 @@ const SERVICE_ENHANCEMENT = [
           }
         }
       },
-      { n: 3, unlocksOn: "2026-12-13", lesson: null },
+      {
+        n: 3,
+        unlocksOn: "2026-12-13",
+        lesson: {
+          title: "The Last 15 Minutes",
+          audio: {
+            src: "audio/2026-12-w3-last-15-minutes.m4a",
+            seconds: 296
+          },
+          slides: {
+            dir: "images/service-enhancement/2026-12-w3/",
+            alt: [
+              "Title slide: Closing Service Strong. The Last 15 Minutes. The final steps of service determine whether a guest returns. The last 15 minutes can undo a perfect meal.",
+              "The Psychological Shift. Three pressures close in on a seated guest: the need to relieve the babysitter, retrieving the car before the garage closes, and fatigue setting in after a long evening. As the meal ends, the guest's cognitive load shifts from enjoyment to logistics. A slow close introduces friction at the exact moment their lasting memory is formed.",
+              "The Vulnerability Gap. A chart of the guest experience over time rises through welcome, apps, mains and dessert to a perfect meal peak: great food, beautiful room, attentive pacing. Then it drops sharply in the last 15 minutes: waiting for the check, table clutter, staff inattention. The overall memory of an experience is anchored by its ending. Good food cannot rescue a bad exit.",
+              "Redefining the Close. The trap is dead time: the table sits cluttered with empty glasses and plates, staff disengages mentally after dessert is cleared, and service officially ends the moment the check is presented. The standard is the defined close: continuous pre-bussing so the table remains pristine, staff executes exact, rehearsed end-of-meal steps, and hospitality is fiercely maintained until physical departure.",
+              "Executing the Final 15, in three stages. Active Clearing: pre-bussing continues through the very end of the meal, and the table is never cluttered while guests wait. Frictionless Payment: staff knows exactly what to do once the meal winds down, and payment processing is swift, attentive and invisible. The Extended Farewell: the experience is not over when the food is done; hospitality is actively maintained until the guest leaves the building.",
+              "Service ends when the guest has left the parking lot. Lesson complete: a great meal earns the guest's return only if the ending matches it. Close the table with the same care as the welcome."
+            ]
+          }
+        }
+      },
       { n: 4, unlocksOn: "2026-12-20", lesson: null },
       { n: 5, unlocksOn: "2026-12-27", lesson: null }
     ]

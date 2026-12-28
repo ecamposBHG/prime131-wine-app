@@ -2851,6 +2851,23 @@ const BOTTLE_WINES = [
     shortStory: "Founded in 1859 when Giovanni Gaja opened a small Barbaresco restaurant and began making wine to pair with his food, the estate has passed through five generations, most transformed by Angelo Gaja starting in 1961. Today his children Gaia, Rossana, and Giovanni continue the family's legacy of elevating Nebbiolo to world-class stature."
   },
   {
+    id: "bw145", name: "Virna Borgogno", style: "red", price: 135, category: "Nebbiolo / Nebbiolo Blends",
+    grape: "100% Nebbiolo", producer: "Virna Borgogno", region: "Barolo, Piedmont, Italy",
+    winemaker: "Virna Borgogno",
+    flavorTags: ["Cherry", "Rose", "Tar", "Licorice"],
+    structure: { sweetness: 1, acidity: 4, tannin: 5, alcohol: 4, body: 4 },
+    guestDescription: "This is a classic Barolo &mdash; cherry, rose, a little tar and licorice &mdash; from a family winery in the village of Barolo, run by two sisters.",
+    sellingPoints: ["Family vineyards dating back to 1720", "Made by the first woman in Italy to earn an enology degree", "Run by sisters Virna and Ivana Borgogno"],
+    winemakingNote: "The estate ages its wines in a mix of small and large oak barrels.",
+    moment: "A guest who wants a true Barolo with a family story behind it.",
+    memory: "Barolo from a sister-run estate led by a pioneering woman winemaker.",
+    pairingDishIds: ["d-ribeye", "d-short-rib", "d-wild-mushrooms"],
+    arsenal: "Lead with the story: the winemaker was the first woman in Italy to earn an enology degree.",
+    funFact: "The Borgogno family's vineyards date back to 1720.",
+    funFact2: "The modern estate was founded in 1950, and Virna began working in the cellar with her father in 1988.",
+    shortStory: "A historic Barolo family with vineyards dating to 1720. The modern estate began in 1950, and today sisters Virna and Ivana Borgogno run it, with Virna making the wine."
+  },
+  {
     id: "bw105", name: "Pio Cesare 'Ornato'", style: "red", price: 325, category: "Nebbiolo / Nebbiolo Blends",
     grape: "100% Nebbiolo", producer: "Pio Cesare", region: "Barolo (Serralunga d'Alba), Piedmont, Italy",
     winemaker: "Federica Boffa & Cesare Benvenuto",

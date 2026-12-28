@@ -215,7 +215,28 @@ const SERVICE_ENHANCEMENT = [
           }
         }
       },
-      { n: 5, unlocksOn: "2026-12-27", lesson: null }
+      {
+        n: 5,
+        unlocksOn: "2026-12-27",
+        lesson: {
+          title: "The Hospitality Lexicon",
+          audio: {
+            src: "audio/2026-12-w5-hospitality-lexicon.m4a",
+            seconds: 316
+          },
+          slides: {
+            dir: "images/service-enhancement/2026-12-w5/",
+            alt: [
+              "Title slide: The Hospitality Lexicon, a masterclass in deliberate language. Hospitality is not just what you do. It is how the guest feels while you are doing it. The words a server reaches for on autopilot quietly shape the entire experience. This lesson trains a single, transformative skill: replacing reflexive phrases with deliberate language, chosen on purpose, every time.",
+              "The Empathy Shift: erasing the negative. Tactic A: instead of the reflexive No problem, say My pleasure. No and problem are two negative words sitting next to each other, quietly planting the idea that the guest's request could have been a burden. My pleasure shifts the dynamic: helping them is something you actively enjoy. Tactic B: instead of the reflexive Sorry for the wait, say Thank you for your patience. An apology points directly at a failure. Naming the guest as patient works on them psychologically; people tend to live up to the label you give them, and a guest you thank for being patient instantly becomes more patient.",
+              "The Atmosphere Shift: protecting the escape. A scale tipping from Labor toward Leisure. Instead of the reflexive Are you still working on that, say Are you still enjoying that, or can I get it out of the way for you? Guests dine out to escape. Nothing about dinner should ever sound like a task. Working implies an ongoing chore, while enjoying reinforces the experience they came for. The plate is cleared in the exact same physical manner, but the psychological impact on the table is vastly different. The guest hears relaxation, not labor.",
+              "The Authority Shift: specificity over passivity. One, guiding the choice: instead of the reflexive Can I get you another drink, a yes-or-no question that is too easy to answer with no, offer a specific recommendation. Name the wine and say exactly why it fits the dishes currently on the table, for example a bottle of Cabernet to share that pairs beautifully with two entrees. A real recommendation gives the guest a reason to say yes. Two, painting the picture: instead of the reflexive It's really good, provide a sensory description of method, texture and flavor, for example a short rib braised for eight hours that is fall-apart tender with a rich, savory red wine sauce. Specific words paint a picture, and a picture is what helps a guest decide.",
+              "The Hospitality Lexicon Matrix, a table of reflexive phrase, deliberate swap, psychological shift and guest perception. No problem becomes My pleasure: burden to joy, I am welcome. Sorry for the wait becomes Thank you for your patience: failure to positive label, I am appreciated. Still working on that becomes Still enjoying that: labor to leisure, this is an experience. Another drink becomes a specific pairing recommendation: passive to active curation, my server is an expert. It's really good becomes a sensory description of texture and flavor: vague to vivid, I have the details to decide.",
+              "These swaps cost absolutely nothing. They require the exact same amount of breath as the old, reflexive phrases. What changes entirely is what the guest hears. The true skill of hospitality is choosing your words as deliberately as you choose everything else in service."
+            ]
+          }
+        }
+      }
     ]
   }
 ];

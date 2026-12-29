@@ -376,6 +376,7 @@ function render() {
   else if (current.view === "learning-complete") renderLearningComplete(current.params.moduleId);
   else if (current.view === "training-calendar") renderTrainingCalendar();
   else if (current.view === "training-week") renderTrainingWeek(current.params.monthId, current.params.week);
+  else if (current.view === "training-practice") renderTrainingPractice(current.params.monthId, current.params.week, current.params.column);
   else if (current.view === "service-enhancement") renderServiceEnhancement();
   else if (current.view === "service-enhancement-lesson") renderServiceEnhancementLesson(current.params.monthId, current.params.week);
   else if (current.view === "tools") renderTools();
@@ -3526,7 +3527,7 @@ function renderTrainingCalendar() {
   header("Training Calendar");
   const wrap = document.createElement("div");
   let html = previewAll() ? `<p class="slide-text"><b>Owner preview:</b> every week is open on your account.</p>` : "";
-  html += `<p class="slide-text">Learn each week's topics before pre-shift. Every lesson ends with a test, and you need 100% to pass. A week opens on its start date and stays open.</p>`;
+  html += `<p class="slide-text">Look over each week's topics before pre-shift. Some topics have a short lesson and test, others have practice games. A week opens on its start date and stays open.</p>`;
 
   TRAINING_CALENDAR.slice().sort((a, b) => (a.id < b.id ? 1 : -1)).forEach(month => {
     html += `<p class="section-label">${month.title}</p>`;
@@ -3546,10 +3547,21 @@ function renderTrainingCalendar() {
         return;
       }
       const lessons = trainingWeekLessons(week);
-      const done = completedCount(lessons);
-      const meta = lessons.length
-        ? `${trainingWeekRange(month, week)} \u00b7 ${done} of ${pluralize(lessons.length, "lesson", "lessons")} complete`
-        : `${trainingWeekRange(month, week)} \u00b7 Lessons coming soon`;
+      if (!lessons.length) {
+        html += `
+          <div class="list-row" data-week="${month.id}|${week.n}">
+            <div class="list-row-main">
+              <span class="mod-dot"></span>
+              <div class="list-row-text">
+                <p>Week ${week.n}</p>
+                <span>${trainingWeekRange(month, week)} \u00b7 Reading and practice</span>
+              </div>
+            </div>
+            <span class="chev">&#8250;</span>
+          </div>`;
+        return;
+      }
+      const meta = `${trainingWeekRange(month, week)} \u00b7 ${completedCount(lessons)} of ${pluralize(lessons.length, "lesson", "lessons")} complete`;
       html += learningGroupRowHTML("data-week", `${month.id}|${week.n}`, `Week ${week.n}`, meta, averagePercent(lessons));
     });
   });
@@ -3572,45 +3584,50 @@ function renderTrainingWeek(monthId, weekN) {
   header(`Week ${week.n}`);
 
   const wrap = document.createElement("div");
-  let html = `<p class="slide-text">${month.title} \u00b7 ${trainingWeekRange(month, week)}</p><p class="section-label">Lessons</p>`;
+  let html = `<p class="slide-text">${month.title} \u00b7 ${trainingWeekRange(month, week)}</p>`;
   month.columns.forEach(col => {
     const item = week.items[col.id];
     if (!item) return;
+    html += `<div class="tc-topic"><p class="section-label">${col.title} \u00b7 ${item.label}</p>${item.read || ""}`;
     const mod = item.moduleId ? findLearningModule(item.moduleId) : null;
-    const kicker = `${col.title} \u00b7 ${col.lens}`;
-    if (!mod) {
+    if (mod) {
+      const status = moduleStatus(mod);
+      const right = status === "completed"
+        ? `<span class="chev">&#10003;</span>`
+        : `<div class="mini-track"><div class="mini-fill" style="width:${modulePercent(mod)}%"></div></div>`;
       html += `
-        <div class="list-row locked" tabindex="-1" aria-disabled="true">
+        <div class="list-row" data-lesson="${mod.id}">
           <div class="list-row-main">
-            <span class="mod-dot locked"></span>
+            <span class="mod-dot ${status === "completed" ? "done" : ""}"></span>
             <div class="list-row-text">
-              <p>${item.label}</p>
-              <span>${kicker} \u00b7 Coming soon</span>
+              <p>${mod.title}</p>
+              <span>Lesson and test</span>
             </div>
           </div>
+          ${right}
         </div>`;
-      return;
     }
-    const status = moduleStatus(mod);
-    const pct = modulePercent(mod);
-    const right = status === "completed"
-      ? `<span class="chev">&#10003;</span>`
-      : `<div class="mini-track"><div class="mini-fill" style="width:${pct}%"></div></div>`;
-    html += `
-      <div class="list-row" data-lesson="${mod.id}">
-        <div class="list-row-main">
-          <span class="mod-dot ${status === "completed" ? "done" : ""}"></span>
-          <div class="list-row-text">
-            <p>${item.label}</p>
-            <span>${kicker}</span>
+    if (item.practice) {
+      html += `
+        <div class="list-row" data-practice="${col.id}">
+          <div class="list-row-main">
+            <span class="mod-dot"></span>
+            <div class="list-row-text">
+              <p>Practice</p>
+              <span>${pluralize(item.practice.length, "game", "games")}</span>
+            </div>
           </div>
-        </div>
-        ${right}
-      </div>`;
+          <span class="chev">&#8250;</span>
+        </div>`;
+    }
+    html += `</div>`;
   });
   wrap.innerHTML = html;
   wrap.querySelectorAll("[data-lesson]").forEach(row => {
     row.onclick = () => go("learning-intro", { moduleId: row.dataset.lesson });
+  });
+  wrap.querySelectorAll("[data-practice]").forEach(row => {
+    row.onclick = () => go("training-practice", { monthId, week: weekN, column: row.dataset.practice });
   });
   app.appendChild(wrap);
 }

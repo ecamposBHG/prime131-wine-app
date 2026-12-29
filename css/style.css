@@ -1209,3 +1209,27 @@ button.monday-item:focus-visible { outline: none; box-shadow: inset 0 0 0 2px va
 @media (prefers-reduced-motion: reduce) {
   .bq-bar i { transition: none; }
 }
+
+/* ---------- Training Calendar: week reading content and practice games ---------- */
+.tc-topic { margin-bottom: 8px; }
+.tc-list { margin: 0 0 10px; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--shoyu-700); }
+.tc-list li { margin-bottom: 4px; }
+.tc-table-wrap { overflow-x: auto; margin: 0 0 10px; }
+.tc-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; color: var(--shoyu-700); }
+.tc-table th, .tc-table td { text-align: left; vertical-align: top; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--washi-300); }
+.tc-table th { font-family: var(--font-mono); font-size: 10px; font-weight: 500; text-transform: uppercase; color: var(--shoyu-500); }
+.tc-game { border: 2px solid var(--washi-300); background: var(--washi-200); padding: 14px; margin-bottom: 12px; }
+.tc-game-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; text-transform: uppercase; color: var(--shoyu-700); margin: 0 0 4px; }
+.tc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.tc-col { display: grid; gap: 8px; }
+.tc-chip { min-height: 48px; padding: 8px; font-family: var(--font-body, 'Inter'), sans-serif; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--shoyu-700); background: var(--washi-100); border: 2px solid var(--shoyu-300); cursor: pointer; }
+.tc-chip[aria-pressed="true"] { border-color: var(--bronze-200); background: var(--bronze-600); color: #fff; }
+.tc-chip.ok { border-color: var(--wasabi-500); background: #23361D; color: #fff; opacity: 1; }
+.tc-chip.bad { border-color: var(--error-500); background: #47211B; color: #fff; }
+.tc-chip.miss { border: 2px dashed var(--shoyu-700); }
+.tc-chip:disabled { cursor: default; }
+.tc-action { display: block; width: 100%; min-height: 48px; margin-top: 10px; background: var(--bronze-500); border: none; color: var(--ink-on-rust); font-family: var(--font-mono); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; }
+.tc-chip:focus-visible, .tc-action:focus-visible { outline: 2px solid var(--bronze-200); outline-offset: 2px; }
+.tc-msg { min-height: 22px; margin: 8px 0 0; font-size: 14px; color: var(--shoyu-700); }
+.tc-count { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--shoyu-500); }
+.tc-prompt { margin: 2px 0 10px; font-size: 18px; font-weight: 700; color: var(--shoyu-700); }

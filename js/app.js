@@ -3526,26 +3526,18 @@ function trainingCalendarHubRowHTML() {
 function renderTrainingCalendar() {
   header("Training Calendar");
   const wrap = document.createElement("div");
-  let html = previewAll() ? `<p class="slide-text"><b>Owner preview:</b> every week is open on your account.</p>` : "";
-  html += `<p class="slide-text">Go through each week before pre-shift. Games and tests need 100% to pass. A week opens on its start date and stays open.</p>`;
+  let html = previewAll() ? `<p class="slide-text"><b>Owner preview:</b> every week is open on your account. Staff only see weeks that have started.</p>` : "";
+  html += `<p class="slide-text">Go through each week before pre-shift. Games and tests need 100% to pass.</p>`;
 
+  // Newest first. trainingWeekOpen() is true for every week on the owner's
+  // account; everyone else never sees a week before its start date.
+  let shown = 0;
   TRAINING_CALENDAR.slice().sort((a, b) => (a.id < b.id ? 1 : -1)).forEach(month => {
+    const weeks = month.weeks.filter(trainingWeekOpen).sort((a, b) => b.n - a.n);
+    if (!weeks.length) return;
+    shown += weeks.length;
     html += `<p class="section-label">${month.title}</p>`;
-    month.weeks.forEach(week => {
-      if (!trainingWeekOpen(week)) {
-        html += `
-          <div class="list-row locked" tabindex="-1" aria-disabled="true">
-            <div class="list-row-main">
-              <span class="mod-dot locked"></span>
-              <div class="list-row-text">
-                <p>Week ${week.n}</p>
-                <span>Opens ${trainingShort(trainingDate(week.unlocksOn))}</span>
-              </div>
-            </div>
-            <span class="lock-ic">&#128274;</span>
-          </div>`;
-        return;
-      }
+    weeks.forEach(week => {
       const ids = Object.keys(week.items);
       const done = ids.filter(c => tcSectionDone(month.id, week, c)).length;
       const pct = Math.round(ids.reduce((n, c) => n + tcSectionPercent(month.id, week, c), 0) / ids.length);
@@ -3553,6 +3545,11 @@ function renderTrainingCalendar() {
       html += learningGroupRowHTML("data-week", `${month.id}|${week.n}`, `Week ${week.n}`, meta, pct);
     });
   });
+
+  if (!shown) {
+    const first = TRAINING_CALENDAR.flatMap(m => m.weeks.map(w => w.unlocksOn)).sort()[0];
+    html += `<p class="empty-note">Nothing is open yet.${first ? ` The first week opens ${trainingShort(trainingDate(first))}.` : ""}</p>`;
+  }
 
   wrap.innerHTML = html;
   wrap.querySelectorAll("[data-week]").forEach(row => {

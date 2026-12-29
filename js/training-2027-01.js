@@ -147,10 +147,10 @@
     id: "2027-01",
     title: "January 2027",
     columns: [
-      { id: "food",     title: "Steaks" },
-      { id: "wine",     title: "Chardonnay" },
-      { id: "spirits",  title: "Vodka" },
-      { id: "cocktail", title: "Cocktail" }
+      { id: "food",     title: "Food",      subject: "Steaks" },
+      { id: "wine",     title: "Wine",      subject: "Chardonnay" },
+      { id: "spirits",  title: "Liquor",    subject: "Vodka" },
+      { id: "cocktail", title: "Cocktails" }
     ],
     weeks: [
       { n: 1, unlocksOn: "2027-01-03", items: {

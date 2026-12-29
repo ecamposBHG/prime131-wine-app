@@ -376,6 +376,7 @@ function render() {
   else if (current.view === "learning-complete") renderLearningComplete(current.params.moduleId);
   else if (current.view === "training-calendar") renderTrainingCalendar();
   else if (current.view === "training-week") renderTrainingWeek(current.params.monthId, current.params.week);
+  else if (current.view === "training-section") renderTrainingSection(current.params.monthId, current.params.week, current.params.column);
   else if (current.view === "training-practice") renderTrainingPractice(current.params.monthId, current.params.week, current.params.column);
   else if (current.view === "service-enhancement") renderServiceEnhancement();
   else if (current.view === "service-enhancement-lesson") renderServiceEnhancementLesson(current.params.monthId, current.params.week);
@@ -3576,6 +3577,8 @@ function renderTrainingCalendar() {
   app.appendChild(wrap);
 }
 
+/* A week is four cards: Food, Wine, Liquor, Cocktails. A card opens that
+   section's page; a section that is only a lesson opens the lesson itself. */
 function renderTrainingWeek(monthId, weekN) {
   const month = trainingFindMonth(monthId);
   const week = month && month.weeks.find(w => w.n === weekN);
@@ -3584,50 +3587,65 @@ function renderTrainingWeek(monthId, weekN) {
   header(`Week ${week.n}`);
 
   const wrap = document.createElement("div");
-  let html = `<p class="slide-text">${month.title} \u00b7 ${trainingWeekRange(month, week)}</p>`;
+  let html = `<p class="slide-text">${month.title} \u00b7 ${trainingWeekRange(month, week)}</p><div class="learn-grid">`;
   month.columns.forEach(col => {
     const item = week.items[col.id];
     if (!item) return;
-    html += `<div class="tc-topic"><p class="section-label">${col.title} \u00b7 ${item.label}</p>${item.read || ""}`;
     const mod = item.moduleId ? findLearningModule(item.moduleId) : null;
-    if (mod) {
-      const status = moduleStatus(mod);
-      const right = status === "completed"
-        ? `<span class="chev">&#10003;</span>`
-        : `<div class="mini-track"><div class="mini-fill" style="width:${modulePercent(mod)}%"></div></div>`;
-      html += `
-        <div class="list-row" data-lesson="${mod.id}">
-          <div class="list-row-main">
-            <span class="mod-dot ${status === "completed" ? "done" : ""}"></span>
-            <div class="list-row-text">
-              <p>${mod.title}</p>
-              <span>Lesson and test</span>
-            </div>
-          </div>
-          ${right}
-        </div>`;
-    }
-    if (item.practice) {
-      html += `
-        <div class="list-row" data-practice="${col.id}">
-          <div class="list-row-main">
-            <span class="mod-dot"></span>
-            <div class="list-row-text">
-              <p>Practice</p>
-              <span>${pluralize(item.practice.length, "game", "games")}</span>
-            </div>
-          </div>
-          <span class="chev">&#8250;</span>
-        </div>`;
-    }
-    html += `</div>`;
+    const done = mod && moduleStatus(mod) === "completed";
+    const state = done
+      ? `<span class="learn-topic-check" aria-hidden="true">&#10003;</span>`
+      : mod ? `<span class="mini-track" aria-hidden="true"><span class="mini-fill" style="width:${modulePercent(mod)}%"></span></span>` : "";
+    const meta = col.subject ? `${col.subject} \u00b7 ${item.label}` : item.label;
+    html += `
+      <button type="button" class="learn-topic${done ? " is-done" : ""}" data-section="${col.id}">
+        <span class="learn-topic-title">${col.title}</span>
+        <span class="learn-topic-meta">${meta}</span>
+        ${state}
+      </button>`;
   });
+  wrap.innerHTML = html + `</div>`;
+  wrap.querySelectorAll("[data-section]").forEach(card => {
+    const item = week.items[card.dataset.section];
+    card.onclick = () => (item.moduleId && !item.read && !item.practice)
+      ? go("learning-intro", { moduleId: item.moduleId })
+      : go("training-section", { monthId, week: weekN, column: card.dataset.section });
+  });
+  app.appendChild(wrap);
+}
+
+function renderTrainingSection(monthId, weekN, colId) {
+  const month = trainingFindMonth(monthId);
+  const week = month && month.weeks.find(w => w.n === weekN);
+  const col = month && month.columns.find(c => c.id === colId);
+  const item = week && week.items[colId];
+  if (!col || !item || !trainingWeekOpen(week)) { go("training-calendar", {}, false); return; }
+  header(col.title);
+
+  const wrap = document.createElement("div");
+  const label = col.subject ? `${col.subject} \u00b7 ${item.label}` : item.label;
+  let html = `<p class="section-label">Week ${week.n} \u00b7 ${label}</p>${item.read || ""}`;
+  const mod = item.moduleId ? findLearningModule(item.moduleId) : null;
+  if (mod) html += learningRowHTML(mod);
+  if (item.practice) {
+    html += `
+      <div class="list-row" data-practice="${col.id}">
+        <div class="list-row-main">
+          <span class="mod-dot"></span>
+          <div class="list-row-text">
+            <p>Practice</p>
+            <span>${pluralize(item.practice.length, "game", "games")}</span>
+          </div>
+        </div>
+        <span class="chev">&#8250;</span>
+      </div>`;
+  }
   wrap.innerHTML = html;
-  wrap.querySelectorAll("[data-lesson]").forEach(row => {
-    row.onclick = () => go("learning-intro", { moduleId: row.dataset.lesson });
+  wrap.querySelectorAll("[data-module]").forEach(row => {
+    row.onclick = () => go("learning-intro", { moduleId: row.dataset.module });
   });
   wrap.querySelectorAll("[data-practice]").forEach(row => {
-    row.onclick = () => go("training-practice", { monthId, week: weekN, column: row.dataset.practice });
+    row.onclick = () => go("training-practice", { monthId, week: weekN, column: colId });
   });
   app.appendChild(wrap);
 }

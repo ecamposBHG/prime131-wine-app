@@ -1,4 +1,4 @@
-const CACHE_NAME = "prime131-wines-v186";
+const CACHE_NAME = "prime131-wines-v187";
 const ASSETS = [
   "./",
   "./index.html",

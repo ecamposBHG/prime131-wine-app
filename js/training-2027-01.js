@@ -12,20 +12,10 @@
 
   // Recipes are read from the app's own cocktail data, so they can't drift.
   const drink = (id) => COCKTAILS.concat(NA_COCKTAILS).find(c => c.id === id);
-  const cocktail = (id, price, say, upsell) => {
-    const c = drink(id);
-    return list([
-      `<b>Build:</b> ${c.ingredients.join(", ")}`,
-      `<b>Garnish:</b> ${c.garnish}`,
-      `<b>Price:</b> $${price}`,
-      `<b>Say it:</b> &ldquo;${say}&rdquo;`,
-      `<b>Upsell:</b> ${upsell}`
-    ]);
-  };
   const build = (title, right, wrong) => ({ type: "build", title, right, wrong });
 
   /* ---------- Practice games ---------- */
-  const families = ["American Wagyu", "Australian Wagyu", "Japanese A5", "USDA Prime"];
+  const families = ["USDA Prime", "American Wagyu", "Australian Wagyu", "Japanese A5"];
   const cuts = [
     ["Tenderloin", "American Wagyu", "8oz"], ["NY strip", "American Wagyu", "12oz"], ["Ribeye", "American Wagyu", "18oz"],
     ["NY strip", "Australian Wagyu", "14oz"], ["Tomahawk", "Australian Wagyu", "32oz"],
@@ -60,13 +50,13 @@
   const lesson = (id, title, category, sections, test) => ({ id, title, category, chapters: [{ title, sections }], test });
 
   const pockets = lesson("tc27-01-pockets", "Picking Your 3 Pocket Wines", "Wine", [
-    sec("Three You Can Recommend Without The List",
-      "Pocket wines are three bottles you can recommend without opening the list." +
-      table(["Pocket", "Options"], [
-        ["<b>Easy yes</b><br>$60 to $76", "Cambria $60, Diatom $68, Karia $72, Hartford Court $72, Saint-V&eacute;ran $76"],
-        ["<b>Step up</b><br>$85 to $135", "Sonoma-Cutrer $85, Patz &amp; Hall $92, Rully $110, Cakebread $115, Far Niente $135"],
-        ["<b>Splurge</b><br>$140 and up", "Pouilly-Fuiss&eacute; $140, Capensis $148, Vaillons Chablis $155, Meursault $225"]
-      ])),
+    sec("Pocket 1: Easy Yes",
+      "Pocket wines are three bottles you can recommend without opening the list. Your first is the easy yes, $60 to $76." +
+      list(["Cambria $60", "Diatom $68", "Karia $72", "Hartford Court $72", "Saint-V&eacute;ran $76"])),
+    sec("Pocket 2: Step Up",
+      "$85 to $135." + list(["Sonoma-Cutrer $85", "Patz &amp; Hall $92", "Rully $110", "Cakebread $115", "Far Niente $135"])),
+    sec("Pocket 3: Splurge",
+      "$140 and up." + list(["Pouilly-Fuiss&eacute; $140", "Capensis $148", "Vaillons Chablis $155", "Meursault $225"])),
     sec("Best Practices",
       list(["Pick three different styles, not just three prices. Include one crisp or French option.",
         "Choose bottles you have tasted or can describe honestly.",
@@ -78,14 +68,10 @@
   ]);
 
   const describeSteak = lesson("tc27-01-describe", "Describing The Steaks", "Steaks", [
-    sec("Texture, Flavor, Finish",
-      "Use three parts: texture, flavor, finish." +
-      table(["Steak", "Say it"], [
-        ["American Wagyu", "&ldquo;Richly marbled and tender, with a buttery finish.&rdquo;"],
-        ["Australian Wagyu", "&ldquo;Deep, beefy and heavily marbled from long grain feeding.&rdquo;"],
-        ["Japanese A5 olive beef", "&ldquo;Silky, melting and slightly nutty. A little goes a long way.&rdquo;"],
-        ["Classics", "&ldquo;Clean, classic beef flavor with a wood-fired crust.&rdquo;"]
-      ]),
+    sec("USDA Prime Classics", "Use three parts: texture, flavor, finish." + p("&ldquo;Clean, classic beef flavor with a wood-fired crust.&rdquo;")),
+    sec("American Wagyu", p("&ldquo;Richly marbled and tender, with a buttery finish.&rdquo;")),
+    sec("Australian Wagyu", p("&ldquo;Deep, beefy and heavily marbled from long grain feeding.&rdquo;")),
+    sec("Japanese A5 Olive Beef", p("&ldquo;Silky, melting and slightly nutty. A little goes a long way.&rdquo;"),
       "Describe one cut to a teammate in two sentences.", "Out loud")
   ], [
     q("Which beef do we describe as slightly nutty?", ["Japanese A5 olive beef", "Australian Wagyu", "American Wagyu", "The Classics"], 0),
@@ -102,14 +88,11 @@
     q("Which glass do you suggest with lobster?", ["Stag's Leap", "Cambria", "A red", "A dessert wine"], 0)
   ]);
 
+  const ask = "Ask first: &ldquo;Do you like it lean and tender, or rich and marbled?&rdquo; Then recommend one cut and say why.";
   const value = lesson("tc27-01-value", "Steaks: Value And Story", "Steaks", [
-    sec("Ask First",
-      "&ldquo;Do you like it lean and tender, or rich and marbled?&rdquo; Then recommend one cut and say why." +
-      table(["Guest", "Recommend", "Value line"], [
-        ["Wants tender", "Filet or American tenderloin", "&ldquo;Our most tender cut, finished with A5 fat.&rdquo;"],
-        ["Table sharing", "Porterhouse or tomahawk", "&ldquo;Enough for the table, and it makes an entrance.&rdquo;"],
-        ["Wants something rare", "A5 olive beef", "&ldquo;Japanese A5 from Kagawa, raised on an olive feed.&rdquo;"]
-      ])),
+    sec("Guest Wants Tender", ask + p("<b>Recommend:</b> Filet or American tenderloin.<br>&ldquo;Our most tender cut, finished with A5 fat.&rdquo;")),
+    sec("Table Is Sharing", p("<b>Recommend:</b> Porterhouse or tomahawk.<br>&ldquo;Enough for the table, and it makes an entrance.&rdquo;")),
+    sec("Guest Wants Something Rare", p("<b>Recommend:</b> A5 olive beef.<br>&ldquo;Japanese A5 from Kagawa, raised on an olive feed.&rdquo;")),
     sec("The Story",
       "Olive beef began when farmer Masaki Ishii started feeding leftover olive pulp to his cattle instead of letting it go to waste.")
   ], [
@@ -140,8 +123,20 @@
     q("A guest orders a vodka soda. What do you do?", ["Ask which vodka and name two", "Pour the well vodka", "Suggest a beer", "Ring it in as is"], 0)
   ]);
 
-  /* ---------- The calendar ---------- */
-  const item = (label, read, extra) => Object.assign({ label, read, moduleId: null }, extra || {});
+  /* ---------- The calendar ----------
+     A section is either a lesson (moduleId) or a list of screens: reading
+     screens first, then the games, which must each be passed at 100%. */
+  const screen = (title, html) => ({ title, html });
+  const item = (label, extra) => Object.assign({ label, moduleId: null }, extra);
+  const family = (title, cutRows, about) => screen(title, table(["Cut", "Size"], cutRows) + p(about));
+  const drinkScreens = (id, price, say, upsell) => {
+    const c = drink(id);
+    return [
+      screen("The Build", list(c.ingredients) + p(`<b>Garnish:</b> ${c.garnish}`)),
+      screen("Price And What To Say", p(`<b>Price:</b> $${price}`) + p(`<b>Say it:</b> &ldquo;${say}&rdquo;`) + p(`<b>Upsell:</b> ${upsell}`))
+    ];
+  };
+  const wineScreen = (name, region, price, about) => screen(name, p(`<b>Region:</b> ${region}<br><b>Glass:</b> $${price}`) + p(about));
 
   defineTrainingMonth({
     id: "2027-01",
@@ -154,68 +149,64 @@
     ],
     weeks: [
       { n: 1, unlocksOn: "2027-01-03", items: {
-        food: item("Ingredients",
-          table(["Family", "Cuts", "What it is"], [
-            ["American Wagyu", "8oz tenderloin, 12oz NY strip, 18oz ribeye", "Snake River Farms Gold Grade, a Japanese Wagyu cross, BMS 9+"],
-            ["Australian Wagyu", "14oz NY strip, 32oz tomahawk", "Sher Wagyu fullblood, marbling 9+, grain fed 400+ days"],
-            ["Japanese A5", "4oz tenderloin", "Kagawa olive beef, from cattle fed toasted olive pulp"],
-            ["Classics (USDA Prime)", "8oz filet, 12oz bone-in filet, 16oz NY strip, 40oz porterhouse", "USDA&rsquo;s top grade"]
-          ]) +
-          p("Every steak gets salt, pepper, rendered A5 fat and garlic confit.") +
-          list(["<b>Prime 131 Steak Sauce:</b> ketchup, sherry and saba vinegars, Worcestershire (contains anchovy), molasses, ancho, black garlic, yuzu.",
-            "<b>Chimichurri:</b> parsley, cilantro, capers, red wine vinegar, chili flakes, sunflower oil.",
-            "<b>Truffle Butter:</b> butter, fresh black truffle, white truffle oil, salt."]),
-          { practice: [sortGame, weightGame].concat(sauceGames) }),
-        wine: item("By the glass",
-          table(["Wine", "Region", "Glass"], [
-            ["Cambria &ldquo;Katherine&rsquo;s Vineyard&rdquo;", "Santa Maria Valley", "$16"],
-            ["Stag&rsquo;s Leap", "Napa Valley", "$18"]
-          ]) +
-          p("Cambria is rich and buttery: tropical fruit, toasted oak, vanilla. Stag&rsquo;s Leap is the step up: baked pear, honeysuckle, brioche, with more lift.")),
-        spirits: item("What we carry",
-          table(["Vodka", "Price"], [["Haku", "$15"], ["Grey Goose", "$14"], ["Tito&rsquo;s", "$14"], ["Belvedere", "$14"],
-            ["Ketel One", "$13"], ["Absolut", "$12"], ["Absolut Citron", "$12"], ["Reyka", "$12"]])),
-        cocktail: item("Gilded Goose",
-          cocktail("c8", 20, "Crisp, briny and dry, our take on a dirty martini with Grey Goose.",
-            "when a guest orders a vodka martini dirty, offer this by name, and suggest it salted with french fries for $5 more."),
-          { practice: [build("Gilded Goose", ["Grey Goose", "Dry vermouth", "Olive brine"], ["Tito&rsquo;s", "Sweet vermouth", "Lemon juice", "Angostura bitters"])] })
+        food: item("Ingredients", { screens: [
+          family("USDA Prime Classics", [["Filet", "8oz"], ["Bone-in filet", "12oz"], ["NY strip", "16oz"], ["Porterhouse", "40oz"]], "USDA&rsquo;s top grade."),
+          family("American Wagyu", [["Tenderloin", "8oz"], ["NY strip", "12oz"], ["Ribeye", "18oz"]], "Snake River Farms Gold Grade, a Japanese Wagyu cross, BMS 9+."),
+          family("Australian Wagyu", [["NY strip", "14oz"], ["Tomahawk", "32oz"]], "Sher Wagyu fullblood, marbling 9+, grain fed 400+ days."),
+          family("Japanese A5", [["Tenderloin", "4oz"]], "Kagawa olive beef, from cattle fed toasted olive pulp."),
+          screen("Every Steak Gets", list(["Salt", "Pepper", "Rendered A5 fat", "Garlic confit"])),
+          screen("Prime 131 Steak Sauce", list(["Ketchup", "Sherry vinegar", "Saba vinegar", "Worcestershire (contains anchovy)", "Molasses", "Ancho", "Black garlic", "Yuzu juice"])),
+          screen("Chimichurri", list(["Parsley", "Cilantro", "Capers", "Red wine vinegar", "Chili flakes", "Sunflower oil"])),
+          screen("Truffle Butter", list(["Butter", "Fresh black truffle", "White truffle oil", "Salt"])),
+          sortGame, weightGame
+        ].concat(sauceGames) }),
+        wine: item("By the glass", { screens: [
+          wineScreen("Cambria &ldquo;Katherine&rsquo;s Vineyard&rdquo;", "Santa Maria Valley", 16, "Rich and buttery: tropical fruit, toasted oak, vanilla."),
+          wineScreen("Stag&rsquo;s Leap", "Napa Valley", 18, "The step up: baked pear, honeysuckle, brioche, with more lift.")
+        ] }),
+        spirits: item("What we carry", { screens: [
+          screen("What We Carry", table(["Vodka", "Price"], [["Haku", "$15"], ["Grey Goose", "$14"], ["Tito&rsquo;s", "$14"], ["Belvedere", "$14"],
+            ["Ketel One", "$13"], ["Absolut", "$12"], ["Absolut Citron", "$12"], ["Reyka", "$12"]]))
+        ] }),
+        cocktail: item("Gilded Goose", { screens: drinkScreens("c8", 20, "Crisp, briny and dry, our take on a dirty martini with Grey Goose.",
+            "when a guest orders a vodka martini dirty, offer this by name, and suggest it salted with french fries for $5 more.")
+          .concat(build("Gilded Goose", ["Grey Goose", "Dry vermouth", "Olive brine"], ["Tito&rsquo;s", "Sweet vermouth", "Lemon juice", "Angostura bitters"])) })
       } },
       { n: 2, unlocksOn: "2027-01-10", items: {
-        food: item("Preparation",
-          list(["Season with salt and pepper.",
-            "Grill over wood fire to the guest&rsquo;s temperature. The guest chooses post oak, pecan or bourbon wood.",
-            "Brush with rendered A5 fat right before serving.",
-            "Serve with garlic confit on the side."]) +
-          p("Steak sauce and chimichurri are served at room temperature. Truffle butter is whipped, rolled into a log and kept cold.")),
-        wine: item("Picking 3 pocket wines", "", { moduleId: pockets.id }),
-        spirits: item("What it&rsquo;s made of",
-          table(["Base", "Vodkas"], [["Rice", "Haku"], ["Wheat", "Grey Goose, Absolut, Ketel One"],
-            ["Wheat with natural lemon and lime", "Absolut Citron"], ["Wheat and barley", "Reyka"], ["Rye", "Belvedere"], ["Corn", "Tito&rsquo;s"]]),
-          { practice: [vodkaGame] }),
-        cocktail: item("Gold Fashioned",
-          cocktail("c10", 18, "Smooth Irish whiskey, a little rye spice and a touch of Cabernet.",
-            "offer it to Old Fashioned drinkers, and alongside steak."),
-          { practice: [build("Gold Fashioned", ["Jameson", "WhistlePig rye", "Cabernet syrup", "Angostura bitters"], ["Maker&rsquo;s Mark", "Honeycomb syrup", "Lemon juice", "Sweet vermouth"])] })
+        food: item("Preparation", { screens: [
+          screen("Season", p("Salt and pepper.")),
+          screen("Grill", p("Over wood fire to the guest&rsquo;s temperature. The guest chooses post oak, pecan or bourbon wood.")),
+          screen("Finish And Serve", p("Brush with rendered A5 fat right before serving. Serve with garlic confit on the side.")),
+          screen("The Sauces", p("Steak sauce and chimichurri are served at room temperature. Truffle butter is whipped, rolled into a log and kept cold."))
+        ] }),
+        wine: item("Picking 3 pocket wines", { moduleId: pockets.id }),
+        spirits: item("What it&rsquo;s made of", { screens: [
+          screen("What It&rsquo;s Made Of", table(["Base", "Vodkas"], [["Rice", "Haku"], ["Wheat", "Grey Goose, Absolut, Ketel One"],
+            ["Wheat with natural lemon and lime", "Absolut Citron"], ["Wheat and barley", "Reyka"], ["Rye", "Belvedere"], ["Corn", "Tito&rsquo;s"]])),
+          vodkaGame
+        ] }),
+        cocktail: item("Gold Fashioned", { screens: drinkScreens("c10", 18, "Smooth Irish whiskey, a little rye spice and a touch of Cabernet.",
+            "offer it to Old Fashioned drinkers, and alongside steak.")
+          .concat(build("Gold Fashioned", ["Jameson", "WhistlePig rye", "Cabernet syrup", "Angostura bitters"], ["Maker&rsquo;s Mark", "Honeycomb syrup", "Lemon juice", "Sweet vermouth"])) })
       } },
       { n: 3, unlocksOn: "2027-01-17", items: {
-        food: item("Descriptive language", "", { moduleId: describeSteak.id }),
-        wine: item("Sell the glass", "", { moduleId: sellGlass.id }),
-        spirits: item("Where it&rsquo;s from",
-          table(["Vodka", "From"], [["Haku", "Japan"], ["Grey Goose", "France"], ["Absolut and Citron", "&Aring;hus, Sweden"],
-            ["Belvedere", "&#379;yrard&oacute;w, Poland"], ["Ketel One", "Schiedam, Netherlands"], ["Reyka", "Borgarnes, Iceland"], ["Tito&rsquo;s", "Austin, Texas"]])),
-        cocktail: item("Yuzu Basil Martini",
-          cocktail("c3", 16, "Bright yuzu citrus with fresh basil and a little ginger.",
-            "offer it with the raw bar, or to a guest who finds a classic martini too strong."),
-          { practice: [build("Yuzu Basil Martini", ["Ketel One", "Lemon juice", "Lime juice", "Yuzu ginger puree", "Basil"], ["Haku", "Simple syrup", "Mint", "Grapefruit juice"])] })
+        food: item("Descriptive language", { moduleId: describeSteak.id }),
+        wine: item("Sell the glass", { moduleId: sellGlass.id }),
+        spirits: item("Where it&rsquo;s from", { screens: [
+          screen("Where It&rsquo;s From", table(["Vodka", "From"], [["Haku", "Japan"], ["Grey Goose", "France"], ["Absolut and Citron", "&Aring;hus, Sweden"],
+            ["Belvedere", "&#379;yrard&oacute;w, Poland"], ["Ketel One", "Schiedam, Netherlands"], ["Reyka", "Borgarnes, Iceland"], ["Tito&rsquo;s", "Austin, Texas"]]))
+        ] }),
+        cocktail: item("Yuzu Basil Martini", { screens: drinkScreens("c3", 16, "Bright yuzu citrus with fresh basil and a little ginger.",
+            "offer it with the raw bar, or to a guest who finds a classic martini too strong.")
+          .concat(build("Yuzu Basil Martini", ["Ketel One", "Lemon juice", "Lime juice", "Yuzu ginger puree", "Basil"], ["Haku", "Simple syrup", "Mint", "Grapefruit juice"])) })
       } },
       { n: 4, unlocksOn: "2027-01-24", items: {
-        food: item("Value and story", "", { moduleId: value.id }),
-        wine: item("Sell your pocket wines", "", { moduleId: sellPockets.id }),
-        spirits: item("Sell it", "", { moduleId: sellVodka.id }),
-        cocktail: item("Not At All Spritz (mocktail)",
-          cocktail("nb4", 14, "A bright, lightly bitter spritz with lemon and dragon fruit, no alcohol.",
-            "offer it by name when a guest isn&rsquo;t drinking, before they settle for water."),
-          { practice: [build("Not At All Spritz", ["Ritual Aperitif Alternative", "Lemon juice", "Dragon fruit &amp; papaya syrup", "Peychaud&rsquo;s bitters", "Club soda"], ["Sparkling wine", "Angostura bitters", "Honeycomb syrup", "Ritual Rum Alternative"])] })
+        food: item("Value and story", { moduleId: value.id }),
+        wine: item("Sell your pocket wines", { moduleId: sellPockets.id }),
+        spirits: item("Sell it", { moduleId: sellVodka.id }),
+        cocktail: item("Not At All Spritz (mocktail)", { screens: drinkScreens("nb4", 14, "A bright, lightly bitter spritz with lemon and dragon fruit, no alcohol.",
+            "offer it by name when a guest isn&rsquo;t drinking, before they settle for water.")
+          .concat(build("Not At All Spritz", ["Ritual Aperitif Alternative", "Lemon juice", "Dragon fruit &amp; papaya syrup", "Peychaud&rsquo;s bitters", "Club soda"], ["Sparkling wine", "Angostura bitters", "Honeycomb syrup", "Ritual Rum Alternative"])) })
       } }
     ]
   }, [pockets, describeSteak, sellGlass, value, sellPockets, sellVodka]);
